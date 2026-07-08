@@ -31,6 +31,10 @@
         w.z_keyup(event.key);
     }
   })
+  function z_persist() {
+    if (w.z_save) w.z_save(document.body.dataset.theme + ' ' + innerWidth + ' ' + innerHeight)
+  }
+  w.addEventListener('resize', z_persist)
 </script>
 <style>
 :root { /* Light Theme */
@@ -49,9 +53,19 @@
   --ch5: var(--color);
   --chr: var(--background);
   --cstrong: var(--color);
+
+  /* typography — themes override these, structure reads them */
+  --font: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu",
+    "Cantarell", "Noto Sans", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --mono: "DejaVu Sans Mono", "Menlo", "Consolas", "Roboto Mono",
+    "Ubuntu Monospace", "Noto Mono", "Liberation Mono", monospace;
+  --h-weight: 600;      /* heading thickness */
+  --h-border: none;     /* h1/h2 underline */
+  --align: left;
 }
 
-body[data-theme=dark] { /* Dark Theme */
+body[data-theme=everforest] { /* prior default */
   /* everforest - palette */
   --grah: rgb(47, 56, 62);
   --rust: rgb(219, 121, 123);
@@ -76,32 +90,109 @@ body[data-theme=dark] { /* Dark Theme */
   --ch5: var(--lead);
   --chr: var(--background);
   --cstrong: var(--subtle);
+  --h-weight: 300; /* everforest keeps thin headings */
 }
+
+body[data-theme=default-dark] { /* default dark (GitHub dark colorscheme) */
+  --background: #0d1117;
+  --color: #c9d1d9;
+  --primary: #58a6ff;
+  --subtle: #8b949e;
+  --bleak: #161b22;
+  --ca: #58a6ff;
+  --ch1: #e6edf3;
+  --ch2: #e6edf3;
+  --ch3: #e6edf3;
+  --ch4: #e6edf3;
+  --ch5: #e6edf3;
+  --chr: #30363d;
+  --cstrong: #e6edf3;
+  --h-border: 1px solid var(--chr); /* GitHub underlines h1/h2 */
+}
+
+body[data-theme=default-light] { /* default light (GitHub light colorscheme) */
+  --background: #ffffff;
+  --color: #1f2328;
+  --primary: #0969da;
+  --subtle: #656d76;
+  --bleak: #f6f8fa;
+  --ca: #0969da;
+  --ch1: #1f2328;
+  --ch2: #1f2328;
+  --ch3: #1f2328;
+  --ch4: #1f2328;
+  --ch5: #1f2328;
+  --chr: #d0d7de;
+  --cstrong: #1f2328;
+  --h-border: 1px solid var(--chr); /* GitHub underlines h1/h2 */
+}
+
+body[data-theme=monochrome] { /* monochrome — whitepaper / archaic LaTeX */
+  --background: #fbfaf5;
+  --color: #1a1a1a;
+  --primary: #3b3b3b;
+  --subtle: #555;
+  --bleak: #ecebe3;
+  --ca: #7a1f1f;
+  --ch1: #111;
+  --ch2: #111;
+  --ch3: #111;
+  --ch4: #111;
+  --ch5: #111;
+  --chr: #ccc9bd;
+  --cstrong: #111;
+  --font: "Latin Modern Roman", "Computer Modern", Georgia, "Times New Roman", serif;
+  --h-weight: 400; /* serif headings read better un-bolded */
+  --align: justify;
+}
+
+#theme {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0;
+  /* strip the native GTK combobox so background/border actually apply */
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  color: var(--color);
+  cursor: pointer;
+  /* re-add a downwards triangle (native one is gone with appearance:none) */
+  padding: 2px 1.3em 2px 4px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6"><path d="M0 0l5 6 5-6z" fill="%23888"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 0.4em center;
+  background-size: 0.6em;
+}
+/* ============================ structure ============================
+   theme-agnostic; reads custom properties only, never sets palette. */
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu",
-  "Cantarell", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-  "Segoe UI Symbol", "Noto Color Emoji";
-  line-height: 1.5;
-  font-weight: 400;
+  max-width: 700px;
+  padding: 1em 2em;
+  font-family: var(--font);
   font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: var(--align);
+  color: var(--color);
   background-color: var(--background);
 }
 a { color: var(--ca); text-decoration: none; }
+img { max-width: 100%; height: auto; }
+em { color: var(--subtle); }
+h1,h2,h3,h4,h5,h6 { font-weight: var(--h-weight); margin: 3rem 0 30px; }
 h1 { font-size: 2rem; line-height: 3rem; color: var(--ch1); }
 h2 { font-size: 1.75rem; line-height: 2.625rem; color: var(--ch2); }
 h3 { font-size: 1.5rem; line-height: 2.25rem; color: var(--ch3); }
 h4 { font-size: 1.25rem; line-height: 1.874rem; color: var(--ch4); }
 h5 { font-size: 1.125rem; line-height: 1.6875rem; color: var(--ch5); }
-h1,h2,h3,h4,h5,h6 { font-weight: 300; margin-bottom: 30px; margin-top: 3rem; }
+h1,h2 { border-bottom: var(--h-border); padding-bottom: .3em; }
 h1:first-child { margin-top: 2rem; font-size: 2.5rem; }
-pre,code,kbd,samp {
-  font-family: "DejaVu Sans Mono" "Menlo", "Consolas", "Roboto Mono", "Ubuntu Monospace",
-    "Noto Mono", "Oxygen Mono", "Liberation Mono", monospace,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-}
-body { padding: 1em 2em; max-width: 700px; color: var(--color); }
-img { max-width: 100%; height: auto; }
-em { color: var(--subtle); }
+pre,code,kbd,samp { font-family: var(--mono); }
 blockquote {
   border-left: 5px solid var(--bleak);
   color: var(--subtle);
@@ -111,35 +202,29 @@ blockquote {
 pre {
   background-color: var(--bleak);
   word-wrap: normal;
-  padding: 16px;
   overflow: auto;
   border-radius: 2px;
   font-size: 0.8em;
   line-height: 1.25;
   padding: 1em;
-  /* line-height: 1.3; */
 }
-pre code.language-js {}
-pre code.language-bash {}
 p strong { color: var(--cstrong); }
 p code, li code {
+  background-color: var(--bleak);
+  color: var(--subtle);
   border-radius: 2px;
   padding: 2px 6px;
   margin: 0 1px;
-  /* background-color: var(--primary);
-  color: var(--primary-inverse);*/
-  background-color: var(--bleak);
-  color: var(--subtle);
   font-size: 0.8em;
-  display: inline-block;
 }
-hr { border: none; border-bottom: 2px dashed var(--chr);
-  margin-bottom: 5em; margin-top: 3em; }
-/*alt hr*/
-hr { border-bottom: 2px solid var(--chr);
-    max-width: 25vw; margin-left: 0; }
+hr {
+  border: none;
+  border-bottom: 2px solid var(--chr);
+  max-width: 25vw;
+  margin: 3em 0 5em;
+}
 
-table { border: 4px bleh var(--bleak); }
+table { border-collapse: collapse; }
 table thead { background-color: var(--bleak); font-size: 0.8em; }
 table thead th { color: var(--primary); }
 table th, table td { padding: 4px 6px; }
@@ -153,4 +238,10 @@ table tr:nth-child(even) td {
 }
 </style>
 </head>
-<body data-theme="dark">
+<body data-theme="default-dark">
+<select id="theme" aria-label="theme" onchange="document.body.dataset.theme=this.value;z_persist()">
+  <option value="default-dark" selected>default dark</option>
+  <option value="default-light">default light</option>
+  <option value="everforest">everforest</option>
+  <option value="monochrome">monochrome</option>
+</select>

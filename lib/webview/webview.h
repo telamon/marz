@@ -149,6 +149,11 @@ WEBVIEW_API void webview_navigate(webview_t w, const char *url);
 // Example: webview_set_html(w, "<h1>Hello</h1>");
 WEBVIEW_API void webview_set_html(webview_t w, const char *html);
 
+// Set webview HTML with a base URI used to resolve relative resources
+// (e.g. local images). Pass NULL base_uri for the default (about:blank).
+WEBVIEW_API void webview_set_html_base(webview_t w, const char *html,
+                                       const char *base_uri);
+
 // Injects JavaScript code at the initialization of the new page. Every time
 // the webview will open a the new page - this initialization code will be
 // executed. It is guaranteed that code is executed before window.onload.
@@ -600,6 +605,11 @@ public:
   void set_html(const std::string &html) {
     webkit_web_view_load_html(WEBKIT_WEB_VIEW(m_webview), html.c_str(),
                               nullptr);
+  }
+
+  void set_html_base(const std::string &html, const std::string &base) {
+    webkit_web_view_load_html(WEBKIT_WEB_VIEW(m_webview), html.c_str(),
+                              base.c_str());
   }
 
   void init(const std::string &js) {
@@ -2255,6 +2265,11 @@ WEBVIEW_API void webview_navigate(webview_t w, const char *url) {
 
 WEBVIEW_API void webview_set_html(webview_t w, const char *html) {
   static_cast<webview::webview *>(w)->set_html(html);
+}
+
+WEBVIEW_API void webview_set_html_base(webview_t w, const char *html,
+                                       const char *base_uri) {
+  static_cast<webview::webview *>(w)->set_html_base(html, base_uri);
 }
 
 WEBVIEW_API void webview_init(webview_t w, const char *js) {

@@ -1,0 +1,65 @@
+/* highlight.js theme colours, scoped per marz theme */
+/* default-dark = GitHub Dark */
+body[data-theme=default-dark] .hljs{color:#c9d1d9}
+body[data-theme=default-dark] .hljs-doctag,body[data-theme=default-dark] .hljs-keyword,body[data-theme=default-dark] .hljs-meta .hljs-keyword,body[data-theme=default-dark] .hljs-template-tag,body[data-theme=default-dark] .hljs-template-variable,body[data-theme=default-dark] .hljs-type,body[data-theme=default-dark] .hljs-variable.language_{color:#ff7b72}
+body[data-theme=default-dark] .hljs-title,body[data-theme=default-dark] .hljs-title.class_,body[data-theme=default-dark] .hljs-title.class_.inherited__,body[data-theme=default-dark] .hljs-title.function_{color:#d2a8ff}
+body[data-theme=default-dark] .hljs-attr,body[data-theme=default-dark] .hljs-attribute,body[data-theme=default-dark] .hljs-literal,body[data-theme=default-dark] .hljs-meta,body[data-theme=default-dark] .hljs-number,body[data-theme=default-dark] .hljs-operator,body[data-theme=default-dark] .hljs-selector-attr,body[data-theme=default-dark] .hljs-selector-class,body[data-theme=default-dark] .hljs-selector-id,body[data-theme=default-dark] .hljs-variable{color:#79c0ff}
+body[data-theme=default-dark] .hljs-meta .hljs-string,body[data-theme=default-dark] .hljs-regexp,body[data-theme=default-dark] .hljs-string{color:#a5d6ff}
+body[data-theme=default-dark] .hljs-built_in,body[data-theme=default-dark] .hljs-symbol{color:#ffa657}
+body[data-theme=default-dark] .hljs-code,body[data-theme=default-dark] .hljs-comment,body[data-theme=default-dark] .hljs-formula{color:#8b949e}
+body[data-theme=default-dark] .hljs-name,body[data-theme=default-dark] .hljs-quote,body[data-theme=default-dark] .hljs-selector-pseudo,body[data-theme=default-dark] .hljs-selector-tag{color:#7ee787}
+body[data-theme=default-dark] .hljs-subst{color:#c9d1d9}
+body[data-theme=default-dark] .hljs-section{color:#1f6feb;font-weight:700}
+body[data-theme=default-dark] .hljs-bullet{color:#f2cc60}
+body[data-theme=default-dark] .hljs-emphasis{color:#c9d1d9;font-style:italic}
+body[data-theme=default-dark] .hljs-strong{color:#c9d1d9;font-weight:700}
+body[data-theme=default-dark] .hljs-addition{color:#aff5b4}
+body[data-theme=default-dark] .hljs-deletion{color:#ffdcd7}
+/* default-light = GitHub Light */
+body[data-theme=default-light] .hljs{color:#24292e}
+body[data-theme=default-light] .hljs-doctag,body[data-theme=default-light] .hljs-keyword,body[data-theme=default-light] .hljs-meta .hljs-keyword,body[data-theme=default-light] .hljs-template-tag,body[data-theme=default-light] .hljs-template-variable,body[data-theme=default-light] .hljs-type,body[data-theme=default-light] .hljs-variable.language_{color:#d73a49}
+body[data-theme=default-light] .hljs-title,body[data-theme=default-light] .hljs-title.class_,body[data-theme=default-light] .hljs-title.class_.inherited__,body[data-theme=default-light] .hljs-title.function_{color:#6f42c1}
+body[data-theme=default-light] .hljs-attr,body[data-theme=default-light] .hljs-attribute,body[data-theme=default-light] .hljs-literal,body[data-theme=default-light] .hljs-meta,body[data-theme=default-light] .hljs-number,body[data-theme=default-light] .hljs-operator,body[data-theme=default-light] .hljs-selector-attr,body[data-theme=default-light] .hljs-selector-class,body[data-theme=default-light] .hljs-selector-id,body[data-theme=default-light] .hljs-variable{color:#005cc5}
+body[data-theme=default-light] .hljs-meta .hljs-string,body[data-theme=default-light] .hljs-regexp,body[data-theme=default-light] .hljs-string{color:#032f62}
+body[data-theme=default-light] .hljs-built_in,body[data-theme=default-light] .hljs-symbol{color:#e36209}
+body[data-theme=default-light] .hljs-code,body[data-theme=default-light] .hljs-comment,body[data-theme=default-light] .hljs-formula{color:#6a737d}
+body[data-theme=default-light] .hljs-name,body[data-theme=default-light] .hljs-quote,body[data-theme=default-light] .hljs-selector-pseudo,body[data-theme=default-light] .hljs-selector-tag{color:#22863a}
+body[data-theme=default-light] .hljs-subst{color:#24292e}
+body[data-theme=default-light] .hljs-section{color:#005cc5;font-weight:700}
+body[data-theme=default-light] .hljs-bullet{color:#735c0f}
+body[data-theme=default-light] .hljs-emphasis{color:#24292e;font-style:italic}
+body[data-theme=default-light] .hljs-strong{color:#24292e;font-weight:700}
+body[data-theme=default-light] .hljs-addition{color:#22863a}
+body[data-theme=default-light] .hljs-deletion{color:#b31d28}
+/* everforest */
+body[data-theme=everforest] .hljs{color:#d3c6aa}
+body[data-theme=everforest] .hljs-doctag,body[data-theme=everforest] .hljs-keyword,body[data-theme=everforest] .hljs-meta .hljs-keyword,body[data-theme=everforest] .hljs-template-tag,body[data-theme=everforest] .hljs-template-variable,body[data-theme=everforest] .hljs-type,body[data-theme=everforest] .hljs-variable.language_{color:#e67e80}
+body[data-theme=everforest] .hljs-title,body[data-theme=everforest] .hljs-title.class_,body[data-theme=everforest] .hljs-title.class_.inherited__,body[data-theme=everforest] .hljs-title.function_{color:#7fbbb3}
+body[data-theme=everforest] .hljs-attr,body[data-theme=everforest] .hljs-attribute,body[data-theme=everforest] .hljs-literal,body[data-theme=everforest] .hljs-meta,body[data-theme=everforest] .hljs-number,body[data-theme=everforest] .hljs-operator,body[data-theme=everforest] .hljs-selector-attr,body[data-theme=everforest] .hljs-selector-class,body[data-theme=everforest] .hljs-selector-id,body[data-theme=everforest] .hljs-variable{color:#d699b6}
+body[data-theme=everforest] .hljs-meta .hljs-string,body[data-theme=everforest] .hljs-regexp,body[data-theme=everforest] .hljs-string{color:#a7c080}
+body[data-theme=everforest] .hljs-built_in,body[data-theme=everforest] .hljs-symbol{color:#e69875}
+body[data-theme=everforest] .hljs-code,body[data-theme=everforest] .hljs-comment,body[data-theme=everforest] .hljs-formula{color:#859289}
+body[data-theme=everforest] .hljs-name,body[data-theme=everforest] .hljs-quote,body[data-theme=everforest] .hljs-selector-pseudo,body[data-theme=everforest] .hljs-selector-tag{color:#83c092}
+body[data-theme=everforest] .hljs-subst{color:#d3c6aa}
+body[data-theme=everforest] .hljs-section{color:#7fbbb3;font-weight:700}
+body[data-theme=everforest] .hljs-bullet{color:#dbbc7f}
+body[data-theme=everforest] .hljs-emphasis{color:#d3c6aa;font-style:italic}
+body[data-theme=everforest] .hljs-strong{color:#d3c6aa;font-weight:700}
+body[data-theme=everforest] .hljs-addition{color:#a7c080}
+body[data-theme=everforest] .hljs-deletion{color:#e67e80}
+/* monochrome = grayscale + weight/italic only */
+body[data-theme=monochrome] .hljs{color:#1a1a1a}
+body[data-theme=monochrome] .hljs-doctag,body[data-theme=monochrome] .hljs-keyword,body[data-theme=monochrome] .hljs-meta .hljs-keyword,body[data-theme=monochrome] .hljs-template-tag,body[data-theme=monochrome] .hljs-template-variable,body[data-theme=monochrome] .hljs-type,body[data-theme=monochrome] .hljs-variable.language_{color:#000;font-weight:700}
+body[data-theme=monochrome] .hljs-title,body[data-theme=monochrome] .hljs-title.class_,body[data-theme=monochrome] .hljs-title.class_.inherited__,body[data-theme=monochrome] .hljs-title.function_{color:#000}
+body[data-theme=monochrome] .hljs-attr,body[data-theme=monochrome] .hljs-attribute,body[data-theme=monochrome] .hljs-literal,body[data-theme=monochrome] .hljs-meta,body[data-theme=monochrome] .hljs-number,body[data-theme=monochrome] .hljs-operator,body[data-theme=monochrome] .hljs-selector-attr,body[data-theme=monochrome] .hljs-selector-class,body[data-theme=monochrome] .hljs-selector-id,body[data-theme=monochrome] .hljs-variable{color:#333}
+body[data-theme=monochrome] .hljs-meta .hljs-string,body[data-theme=monochrome] .hljs-regexp,body[data-theme=monochrome] .hljs-string{color:#555}
+body[data-theme=monochrome] .hljs-built_in,body[data-theme=monochrome] .hljs-symbol{color:#333;font-weight:700}
+body[data-theme=monochrome] .hljs-code,body[data-theme=monochrome] .hljs-comment,body[data-theme=monochrome] .hljs-formula{color:#8a8a8a;font-style:italic}
+body[data-theme=monochrome] .hljs-name,body[data-theme=monochrome] .hljs-quote,body[data-theme=monochrome] .hljs-selector-pseudo,body[data-theme=monochrome] .hljs-selector-tag{color:#000;font-weight:700}
+body[data-theme=monochrome] .hljs-subst{color:#1a1a1a}
+body[data-theme=monochrome] .hljs-section{color:#000;font-weight:700}
+body[data-theme=monochrome] .hljs-bullet{color:#333}
+body[data-theme=monochrome] .hljs-emphasis{color:#1a1a1a;font-style:italic}
+body[data-theme=monochrome] .hljs-strong{color:#1a1a1a;font-weight:700}
+body[data-theme=monochrome] .hljs-addition{color:#333}
+body[data-theme=monochrome] .hljs-deletion{color:#666}
