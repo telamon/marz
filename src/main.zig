@@ -47,9 +47,7 @@ fn on_keyup(seq: [*c]const u8, payload: [*c]const u8, arg: ?*anyopaque) callconv
         switch (code[0]) {
             'r' => {
                 if (!std.mem.eql(u8, ctx.fname, "-")) {
-                    renderFile(ctx) catch |err| {
-                        std.debug.print("Reload failed: {}", .{err});
-                    };
+                    renderFile(ctx) catch |err| std.debug.print("Reload failed: {}\n", .{err});
                 }
             },
             'q' => c.webview_terminate(ctx.w),
@@ -57,6 +55,30 @@ fn on_keyup(seq: [*c]const u8, payload: [*c]const u8, arg: ?*anyopaque) callconv
         }
     }
     c.webview_return(ctx.w, seq, 0, "");
+}
+
+fn dispatchRender(_: c.webview_t, arg: ?*anyopaque) callconv(.c) void {
+    std.debug.print("dispatchRender\n", .{});
+    const ctx: *Context = @ptrCast(@alignCast(arg.?));
+    renderFile(ctx) catch |err| std.debug.print("Reload failed: {}\n", .{err});
+}
+
+fn watchFile(ctx: *Context, ifd: std.posix.fd_t) void {
+    var buf: [4096]u8 align(@alignOf(std.os.linux.inotify_event)) = undefined;
+    const basename = std.fs.path.basename(ctx.fname);
+    while (true) {
+        const n = std.posix.read(ifd, &buf) catch return;
+        var reload = false;
+        var i: usize = 0;
+        while (i < n) {
+            const ev: *std.os.linux.inotify_event = @ptrCast(@alignCast(&buf[i]));
+            i += @sizeOf(std.os.linux.inotify_event) + ev.len;
+            if (ev.getName()) |name| {
+                if (std.mem.eql(u8, name, basename)) reload = true;
+            }
+        }
+        if (reload) c.webview_dispatch(ctx.w, dispatchRender, ctx);
+    }
 }
 
 fn on_save(seq: [*c]const u8, req: [*c]const u8, arg: ?*anyopaque) callconv(.c) void {
@@ -71,9 +93,6 @@ pub fn main(init: std.process.Init) !void {
     const io = init.io;
     const ally = init.gpa;
 
-    const w = c.webview_create(0, null);
-    defer c.webview_destroy(w);
-
     const fname = try parseArgs(init);
     defer ally.free(fname);
 
@@ -86,6 +105,12 @@ pub fn main(init: std.process.Init) !void {
     const base = try baseUri(fname, io, ally);
     defer if (base) |b| ally.free(b);
 
+    // Force lazy Environ.scan before GTK unsetenv
+    std.debug.print("", .{});
+
+    const w = c.webview_create(0, null);
+    defer c.webview_destroy(w);
+
     var ctx = Context{
         .w = w,
         .io = io,
@@ -94,7 +119,7 @@ pub fn main(init: std.process.Init) !void {
         .cache_path = cache_path,
         .base = base,
     };
-    ctx.setTheme("default-dark");
+    ctx.setTheme("dark");
     const dims = loadState(&ctx);
     c.webview_set_size(w, dims.width, dims.height, c.WEBVIEW_HINT_NONE);
 
@@ -113,8 +138,22 @@ pub fn main(init: std.process.Init) !void {
 
     try renderFile(&ctx);
 
+    var watch_fd: ?std.posix.fd_t = null;
+    defer if (watch_fd) |fd| {
+        _ = std.c.close(fd);
+    };
+    if (!std.mem.eql(u8, fname, "-")) {
+        const dir = std.fs.path.dirname(fname) orelse ".";
+        const path = try std.posix.toPosixPath(dir);
+        const fd: std.posix.fd_t = @intCast(std.c.inotify_init1(std.os.linux.IN.CLOEXEC));
+        watch_fd = fd;
+        _ = std.c.inotify_add_watch(fd, &path, std.os.linux.IN.CLOSE_WRITE | std.os.linux.IN.MOVED_TO);
+        const wt = try std.Thread.spawn(.{}, watchFile, .{ &ctx, fd });
+        wt.detach();
+    }
+
     c.webview_run(w);
-    std.debug.print("Ok, bye bye now\n", .{});
+    std.debug.print("bye\n", .{});
 }
 
 fn renderFile(ctx: *Context) !void {
@@ -124,7 +163,7 @@ fn renderFile(ctx: *Context) !void {
     var buffer: std.Io.Writer.Allocating = .init(ctx.ally);
     defer buffer.deinit();
 
-    const head_end = std.mem.indexOf(u8, runtime_html, "</head>") orelse runtime_html.len;
+    const head_end = std.mem.indexOf(u8, runtime_html, "</head>") orelse unreachable;
     try buffer.writer.writeAll(runtime_html[0..head_end]);
     try buffer.writer.writeAll("<style>");
     try buffer.writer.writeAll(hljs_css);
@@ -174,10 +213,10 @@ fn loadState(ctx: *Context) Dims {
 
 fn saveState(ctx: *Context, s: []const u8) !void {
     var it = std.mem.tokenizeAny(u8, s, " \t\r\n");
-    const t = it.next() orelse return;
+    const t = it.next() orelse return error.MalformedState;
     ctx.setTheme(t);
-    const wtok = it.next() orelse return;
-    const htok = it.next() orelse return;
+    const wtok = it.next() orelse return error.MalformedState;
+    const htok = it.next() orelse return error.MalformedState;
     var buf: [128]u8 = undefined;
     const line = try std.fmt.bufPrint(&buf, "{s} {s} {s}\n", .{ t, wtok, htok });
     try std.Io.Dir.cwd().writeFile(ctx.io, .{ .sub_path = ctx.cache_path, .data = line });
@@ -185,7 +224,7 @@ fn saveState(ctx: *Context, s: []const u8) !void {
 
 fn baseUri(fname: []const u8, io: std.Io, ally: std.mem.Allocator) !?[:0]const u8 {
     if (std.mem.eql(u8, fname, "-")) return null;
-    const dir = std.fs.path.dirname(fname) orelse ".";
+    const dir = std.fs.path.dirname(fname) orelse return null;
     const cwd = try std.process.currentPathAlloc(io, ally);
     defer ally.free(cwd);
     const abs = try std.fs.path.resolve(ally, &.{ cwd, dir });
@@ -198,7 +237,7 @@ fn parseArgs(init: std.process.Init) ![]const u8 {
     defer args.deinit();
 
     _ = args.skip();
-    const filename = args.next() orelse "-";
+    const filename = args.next() orelse return error.NoInput;
     return init.gpa.dupe(u8, filename);
 }
 

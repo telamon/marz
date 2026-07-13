@@ -54,19 +54,17 @@
   --chr: var(--background);
   --cstrong: var(--color);
 
-  /* typography — themes override these, structure reads them */
   --font: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu",
     "Cantarell", "Noto Sans", sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --mono: "DejaVu Sans Mono", "Menlo", "Consolas", "Roboto Mono",
     "Ubuntu Monospace", "Noto Mono", "Liberation Mono", monospace;
-  --h-weight: 600;      /* heading thickness */
-  --h-border: none;     /* h1/h2 underline */
+  --h-weight: 600;
+  --h-border: none;
   --align: left;
 }
 
-body[data-theme=everforest] { /* prior default */
-  /* everforest - palette */
+body[data-theme=forest] {
   --grah: rgb(47, 56, 62);
   --rust: rgb(219, 121, 123);
   --leaf: rgb(154, 178, 120);
@@ -90,10 +88,10 @@ body[data-theme=everforest] { /* prior default */
   --ch5: var(--lead);
   --chr: var(--background);
   --cstrong: var(--subtle);
-  --h-weight: 300; /* everforest keeps thin headings */
+  --h-weight: 300;
 }
 
-body[data-theme=default-dark] { /* default dark (GitHub dark colorscheme) */
+body[data-theme=dark] {
   --background: #0d1117;
   --color: #c9d1d9;
   --primary: #58a6ff;
@@ -107,10 +105,10 @@ body[data-theme=default-dark] { /* default dark (GitHub dark colorscheme) */
   --ch5: #e6edf3;
   --chr: #30363d;
   --cstrong: #e6edf3;
-  --h-border: 1px solid var(--chr); /* GitHub underlines h1/h2 */
+  --h-border: 1px solid var(--chr);
 }
 
-body[data-theme=default-light] { /* default light (GitHub light colorscheme) */
+body[data-theme=light] {
   --background: #ffffff;
   --color: #1f2328;
   --primary: #0969da;
@@ -124,10 +122,10 @@ body[data-theme=default-light] { /* default light (GitHub light colorscheme) */
   --ch5: #1f2328;
   --chr: #d0d7de;
   --cstrong: #1f2328;
-  --h-border: 1px solid var(--chr); /* GitHub underlines h1/h2 */
+  --h-border: 1px solid var(--chr);
 }
 
-body[data-theme=monochrome] { /* monochrome — whitepaper / archaic LaTeX */
+body[data-theme=monochrome] {
   --background: #fbfaf5;
   --color: #1a1a1a;
   --primary: #3b3b3b;
@@ -142,7 +140,7 @@ body[data-theme=monochrome] { /* monochrome — whitepaper / archaic LaTeX */
   --chr: #ccc9bd;
   --cstrong: #111;
   --font: "Latin Modern Roman", "Computer Modern", Georgia, "Times New Roman", serif;
-  --h-weight: 400; /* serif headings read better un-bolded */
+  --h-weight: 400;
   --align: justify;
 }
 
@@ -168,8 +166,6 @@ body[data-theme=monochrome] { /* monochrome — whitepaper / archaic LaTeX */
   background-position: right 0.4em center;
   background-size: 0.6em;
 }
-/* ============================ structure ============================
-   theme-agnostic; reads custom properties only, never sets palette. */
 body {
   max-width: 700px;
   padding: 1em 2em;
@@ -238,10 +234,10 @@ table tr:nth-child(even) td {
 }
 </style>
 </head>
-<body data-theme="default-dark">
+<body data-theme="dark">
 <select id="theme" aria-label="theme" onchange="document.body.dataset.theme=this.value;z_persist()">
-  <option value="default-dark" selected>default dark</option>
-  <option value="default-light">default light</option>
-  <option value="everforest">everforest</option>
+  <option value="dark" selected>dark</option>
+  <option value="light">light</option>
+  <option value="forest">forest</option>
   <option value="monochrome">monochrome</option>
 </select>
