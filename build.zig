@@ -1,5 +1,22 @@
 const std = @import("std");
 
+fn stepWebview(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.builtin.OptimizeMode) *std.Build.Step.Compile {
+    const mod = b.createModule(.{
+        .target = target,
+        .optimize = optimize,
+        .link_libcpp = true,
+    });
+    mod.addCSourceFile(.{ .file = b.path("lib/webview/webview.cc"), .flags = &.{} });
+    mod.addIncludePath(b.path("lib"));
+    mod.linkSystemLibrary("gtk+-3.0", .{});
+    mod.linkSystemLibrary("webkit2gtk-4.1", .{});
+    return b.addLibrary(.{
+        .name = "webview",
+        .linkage = .static,
+        .root_module = mod,
+    });
+}
+
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
@@ -22,15 +39,8 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
-    // webview (C++) + host GUI libraries
     exe.root_module.addIncludePath(b.path("lib"));
-    exe.root_module.addCSourceFile(.{
-        .file = b.path("lib/webview/webview.cc"),
-        .flags = &.{},
-    });
-    exe.root_module.link_libcpp = true;
-    exe.root_module.linkSystemLibrary("gtk+-3.0", .{});
-    exe.root_module.linkSystemLibrary("webkit2gtk-4.1", .{});
+    exe.root_module.linkLibrary(stepWebview(b, target, optimize));
 
     b.installArtifact(exe);
 
